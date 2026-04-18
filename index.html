@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeff Danley · Connect</title>
+<meta name="description" content="Connect with Jeff Danley — Innovation Development Director at Burns & McDonnell, author of AI-First.">
+<meta name="theme-color" content="#EE5A1F">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Jeff Danley · Connect">
+<meta property="og:description" content="Innovation Development Director at Burns & McDonnell. Author of AI-First.">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="assets/headshot.jpg">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ========================================================================
+   JEFF DANLEY — NFC CONTACT CARD
+   Mobile-first landing page served when a tap-card is scanned.
+   Designed at 390px width; scales gracefully up to ~440px max.
+   ======================================================================== */
+
+:root {
+  --accent: #EE5A1F;
+  --page-bg: #F4F3F0;
+  --surface: #FFFFFF;
+  --surface-2: #F8F7F4;
+  --fg-primary: #1A1A1A;
+  --fg-secondary: #595959;
+  --fg-tertiary: #8C8C8C;
+  --divider: rgba(26,26,26,0.08);
+  --shadow-card: 0 1px 2px rgba(26,26,26,0.04), 0 8px 24px rgba(26,26,26,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--page-bg);
+  color: var(--fg-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* The phone render target */
+.card {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--page-bg);
+  padding: 0 20px 40px;
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0));
+  position: relative;
+}
+
+/* ---------- HERO --------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding: 28px 0 0;
+  text-align: center;
+}
+
+.hero__motif {
+  position: absolute;
+  inset: 0 0 auto 0;
+  top: -20px;
+  height: 260px;
+  background-image: url("assets/neural-motif.svg");
+  background-repeat: no-repeat;
+  background-position: center 10px;
+  background-size: 300px auto;
+  opacity: 0.08;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center top, #000 40%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center top, #000 40%, transparent 75%);
+}
+
+.hero__portrait-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+.hero__portrait {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  background: var(--surface-2);
+  display: block;
+  box-shadow:
+    0 0 0 4px var(--page-bg),
+    0 0 0 5px var(--accent),
+    0 8px 24px rgba(238, 90, 31, 0.18);
+}
+
+.hero__badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 5px 10px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(238, 90, 31, 0.35), 0 0 0 3px var(--page-bg);
+}
+
+.hero__name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  color: var(--fg-primary);
+}
+
+.hero__role {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--fg-secondary);
+  margin: 0 auto 4px;
+  max-width: 280px;
+  font-weight: 500;
+}
+.hero__role strong {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+
+.hero__tagline {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero__tagline::before,
+.hero__tagline::after {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* ---------- PRIMARY ACTION (Save Contact) -------------------------------- */
+.save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  margin: 28px 0 8px;
+  padding: 0 24px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.2) inset,
+    0 -2px 0 rgba(0,0,0,0.08) inset,
+    0 6px 16px rgba(238, 90, 31, 0.28);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.save:active {
+  transform: scale(0.985) translateY(1px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.2) inset,
+    0 -1px 0 rgba(0,0,0,0.08) inset,
+    0 2px 8px rgba(238, 90, 31, 0.28);
+}
+.save__hint {
+  text-align: center;
+  font-size: 12px;
+  color: var(--fg-tertiary);
+  margin: 0 0 28px;
+}
+
+/* ---------- SECTION HEADER ---------------------------------------------- */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+  margin: 0 4px 10px;
+}
+
+/* ---------- CONTACT LIST (personal) ------------------------------------ */
+.contact-list {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  background: var(--surface);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.contact-list li + li { border-top: 1px solid var(--divider); }
+.contact-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  color: inherit;
+  text-decoration: none;
+  min-height: 62px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 120ms ease;
+}
+.contact-row:active { background: var(--surface-2); }
+.contact-row__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface));
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.contact-row__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+  margin-bottom: 2px;
+}
+.contact-row__value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg-primary);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+.contact-row__chev {
+  color: var(--fg-tertiary);
+  flex-shrink: 0;
+}
+
+/* ---------- BURNS & MCDONNELL BLOCK ------------------------------------ */
+.bm {
+  position: relative;
+  background: #231F20;
+  color: #fff;
+  border-radius: 22px;
+  padding: 22px 20px 18px;
+  margin: 0 0 28px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 20px 40px rgba(35,31,32,0.25);
+}
+.bm::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+}
+.bm::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 22px; right: 22px;
+  height: 3px;
+  background: #C8102E;
+  border-radius: 0 0 3px 3px;
+}
+.bm__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  position: relative;
+}
+.bm__logo {
+  display: block;
+  height: 26px;
+  width: auto;
+  max-width: 80%;
+  filter: brightness(0) invert(1);
+}
+.bm__title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin: 2px 0 2px;
+  position: relative;
+}
+.bm__email {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin: 0 0 14px;
+  position: relative;
+  letter-spacing: -0.005em;
+  word-break: break-word;
+}
+.bm__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.bm__btn:active { background: rgba(255,255,255,0.16); }
+.bm__btn svg { opacity: 0.75; }
+
+/* ---------- BOOK BLOCK -------------------------------------------------- */
+.book {
+  position: relative;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.book__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+.book__kicker {
+  font-size: 12px;
+  color: var(--fg-tertiary);
+  margin: 0 0 18px;
+  font-weight: 500;
+}
+.book__grid {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.book__cover {
+  width: 112px;
+  height: 172px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.1),
+    0 12px 24px rgba(238,90,31,0.22),
+    -2px 2px 0 rgba(26,26,26,0.04);
+  transform: rotate(-1.5deg);
+  transition: transform 200ms ease;
+  display: block;
+}
+.book__cover:active { transform: rotate(-1.5deg) scale(0.98); }
+.book__sub {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--fg-secondary);
+  margin: 0 0 14px;
+}
+.book__avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+  margin-bottom: 12px;
+}
+.book__avail__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.18);
+}
+.book__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--fg-primary);
+  color: var(--page-bg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease;
+}
+.book__cta:active { transform: scale(0.985); }
+
+/* ---------- FOOTER ------------------------------------------------------ */
+.foot {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+  text-align: center;
+  font-size: 11px;
+  color: var(--fg-tertiary);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+.foot__wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  font-family: 'Anton', 'Impact', sans-serif;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <section class="hero">
+    <div class="hero__motif" aria-hidden="true"></div>
+
+    <div class="hero__portrait-wrap">
+      <img class="hero__portrait" src="assets/headshot.jpg" alt="Jeff Danley" width="168" height="168">
+      <span class="hero__badge">Author</span>
+    </div>
+
+    <h1 class="hero__name">Jeff Danley</h1>
+    <p class="hero__role">
+      <strong>Innovation Development Director</strong> at Burns &amp; McDonnell
+      <br>Author of <em>AI-First</em>
+    </p>
+
+    <div class="hero__tagline">Let's connect</div>
+  </section>
+
+  <!-- Primary action: save contact -->
+  <a class="save" id="saveContact" href="#">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    Save to contacts
+  </a>
+  <p class="save__hint">Adds Jeff to your phone with one tap</p>
+
+  <!-- Personal contact list -->
+  <h2 class="section-label">Reach me directly</h2>
+  <ul class="contact-list">
+    <li>
+      <a class="contact-row" href="mailto:jeff@readaifirst.com">
+        <span class="contact-row__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <div class="contact-row__label">Email</div>
+          <div class="contact-row__value">jeff@readaifirst.com</div>
+        </span>
+        <svg class="contact-row__chev" width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="contact-row" href="https://x.com/jeffdanley" target="_blank" rel="noopener">
+        <span class="contact-row__icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231L18.244 2.25zm-1.16 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+          </svg>
+        </span>
+        <span>
+          <div class="contact-row__label">X</div>
+          <div class="contact-row__value">@jeffdanley</div>
+        </span>
+        <svg class="contact-row__chev" width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="contact-row" href="https://www.linkedin.com/in/jeffdanley" target="_blank" rel="noopener">
+        <span class="contact-row__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM3.56 20.45h3.56V9H3.56v11.45z"/>
+          </svg>
+        </span>
+        <span>
+          <div class="contact-row__label">LinkedIn</div>
+          <div class="contact-row__value">linkedin.com/in/jeffdanley</div>
+        </span>
+        <svg class="contact-row__chev" width="8" height="14" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <!-- Burns & McDonnell branded block -->
+  <h2 class="section-label">At work</h2>
+  <section class="bm">
+    <div class="bm__header">
+      <img class="bm__logo" src="assets/bmcd-logo.png" alt="Burns &amp; McDonnell">
+    </div>
+    <div class="bm__title">Innovation Development Director</div>
+    <div class="bm__email">jdanley@burnsmcd.com</div>
+
+    <a class="bm__btn" href="mailto:jdanley@burnsmcd.com">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <path d="M3 7l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      Email at work
+    </a>
+  </section>
+
+  <!-- Book block -->
+  <h2 class="section-label">New book</h2>
+  <section class="book">
+    <p class="book__eyebrow">AI-First</p>
+    <p class="book__kicker">Building the central nervous system of the modern enterprise</p>
+
+    <div class="book__grid">
+      <a href="https://a.co/d/06hXMibj" target="_blank" rel="noopener" aria-label="View book on Amazon">
+        <img class="book__cover" src="assets/book-cover.jpg" alt="AI-First book cover" width="112" height="172">
+      </a>
+      <div>
+        <div class="book__avail">
+          <span class="book__avail__dot"></span>
+          Available now
+        </div>
+        <p class="book__sub">
+          A field guide for leaders moving beyond AI pilots to production at scale.
+        </p>
+        <a class="book__cta" href="https://a.co/d/06hXMibj" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 4l1 2h8l1-2M5 8h14l-1.3 10.5a2 2 0 01-2 1.5H8.3a2 2 0 01-2-1.5L5 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M10 12v5M14 12v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Buy on Amazon
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__wordmark">AI-FIRST</div>
+    &copy; 2026 Jeff Danley
+  </footer>
+</main>
+
+<script>
+/* vCard generation for Save-to-Contacts */
+const V_CARD = [
+  'BEGIN:VCARD',
+  'VERSION:3.0',
+  'N:Danley;Jeff;;;',
+  'FN:Jeff Danley',
+  'TITLE:Innovation Development Director',
+  'ORG:Burns & McDonnell',
+  'EMAIL;TYPE=WORK:jdanley@burnsmcd.com',
+  'EMAIL;TYPE=HOME:jeff@readaifirst.com',
+  'URL:https://www.linkedin.com/in/jeffdanley',
+  'URL;TYPE=X:https://x.com/jeffdanley',
+  'NOTE:Author of AI-First: Building the central nervous system of the modern enterprise.',
+  'END:VCARD'
+].join('\r\n');
+
+document.getElementById('saveContact').addEventListener('click', function(e) {
+  e.preventDefault();
+  var blob = new Blob([V_CARD], { type: 'text/vcard;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'Jeff-Danley.vcf';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { URL.revokeObjectURL(url); a.remove(); }, 1000);
+});
+</script>
+</body>
+</html>
